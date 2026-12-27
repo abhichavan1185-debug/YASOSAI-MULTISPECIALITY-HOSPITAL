@@ -1,0 +1,241 @@
+/* ============================================================================
+   YASOSAI MULTISPECIALITY HOSPITAL — GLOBAL ENTERPRISE DESIGN SYSTEM
+   Tokens for Light & Dark Themes, Typography, Spacing, Elevation & Motion
+   ============================================================================ */
+
+:root {
+  /* Brand & Semantic Palette (Light Mode) */
+  --primary: #0f2942;          /* Deep Navy Blue */
+  --primary-hover: #163b5e;
+  --primary-600: #1e4b75;
+  --primary-soft: #e8f0f8;
+  --primary-fg: #ffffff;
+
+  --secondary: #0d9488;        /* Medical Teal */
+  --secondary-hover: #0f766e;
+  --secondary-soft: #e6f7f5;
+
+  --accent: #2563eb;           /* Soft Clinical Blue */
+  --accent-soft: #eff6ff;
+
+  /* Surfaces & Text */
+  --bg: #f8fafc;               /* Professional Off-White */
+  --surface: #ffffff;          /* Card & Panel Surface */
+  --surface-2: #f1f5f9;        /* Elevated / Table Header / Input Fill */
+  --surface-3: #e2e8f0;
+  --sidebar-bg: #0b1f33;       /* Deep Enterprise Navy Sidebar */
+  --sidebar-surface: #122b45;
+  --sidebar-text: #cbd5e1;
+  --sidebar-text-active: #ffffff;
+  --sidebar-muted: #7c93ad;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+
+  --text: #0f172a;             /* Dark Charcoal */
+  --text-secondary: #334155;
+  --muted: #64748b;            /* Neutral Grey */
+  --border: #e2e8f0;           /* Subtle Grey */
+  --border-strong: #cbd5e1;
+
+  /* Status Colors */
+  --success: #15803d;
+  --success-bg: #dcfce7;
+  --success-border: #bbf7d0;
+  --warning: #b45309;
+  --warning-bg: #fef3c7;
+  --warning-border: #fde68a;
+  --danger: #dc2626;           /* Medical Red */
+  --danger-bg: #fee2e2;
+  --danger-border: #fecaca;
+  --info: #0369a1;
+  --info-bg: #e0f2fe;
+  --info-border: #bae6fd;
+
+  /* Typography */
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+
+  /* Spacing & Radii */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  /* Shadows & Elevation */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.14);
+  --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.2);
+
+  /* Layout Dimensions & Motion */
+  --sidebar-width: 264px;
+  --sidebar-rail-width: 72px;
+  --topbar-height: 64px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration: 0.18s;
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --primary: #3b82f6;
+  --primary-hover: #60a5fa;
+  --primary-600: #2563eb;
+  --primary-soft: rgba(59, 130, 246, 0.16);
+  --primary-fg: #ffffff;
+
+  --secondary: #2dd4bf;
+  --secondary-hover: #14b8a6;
+  --secondary-soft: rgba(45, 212, 191, 0.14);
+
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.15);
+
+  --bg: #090f1a;
+  --surface: #111827;
+  --surface-2: #182235;
+  --surface-3: #22304a;
+  --sidebar-bg: #070c16;
+  --sidebar-surface: #111b2e;
+  --sidebar-text: #cbd5e1;
+  --sidebar-text-active: #ffffff;
+  --sidebar-muted: #64748b;
+  --sidebar-border: rgba(148, 163, 184, 0.12);
+
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --muted: #94a3b8;
+  --border: #1e293b;
+  --border-strong: #334155;
+
+  --success: #4ade80;
+  --success-bg: rgba(22, 163, 74, 0.18);
+  --success-border: rgba(74, 222, 128, 0.28);
+  --warning: #fbbf24;
+  --warning-bg: rgba(217, 119, 6, 0.18);
+  --warning-border: rgba(251, 191, 36, 0.28);
+  --danger: #f87171;
+  --danger-bg: rgba(220, 38, 38, 0.18);
+  --danger-border: rgba(248, 113, 113, 0.28);
+  --info: #38bdf8;
+  --info-bg: rgba(14, 165, 233, 0.16);
+  --info-border: rgba(56, 189, 248, 0.28);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.38);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.48);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.62);
+  --focus-ring: 0 0 0 3px rgba(96, 165, 250, 0.28);
+
+  color-scheme: dark;
+}
+
+/* Base Reset & Typography */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+h1 { font-size: var(--text-2xl); margin: 0; }
+h2 { font-size: var(--text-xl); margin: 0.4rem 0 0.8rem; }
+h3 { font-size: var(--text-lg); margin: 0 0 0.7rem; }
+h4 { font-size: var(--text-md); margin: 0 0 0.5rem; }
+
+p { margin-top: 0; }
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--duration) var(--ease);
+}
+a:hover { text-decoration: underline; }
+
+/* Utility Classes */
+.muted { color: var(--muted); }
+.small { font-size: var(--text-xs); }
+.grow { flex: 1; }
+.pad { padding: 0.9rem 1.15rem; }
+.strong { font-weight: 700; }
+.mono { font-family: var(--font-mono); }
+.tabular { font-variant-numeric: tabular-nums; }
+.text-right { text-align: right; }
+.text-center { text-align: center; }
+
+pre {
+  white-space: pre-wrap;
+  font-family: inherit;
+  margin: 0;
+}
+
+ul.plain {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* Keyframe Animations */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 0.9s linear infinite; }
+
+@keyframes pulse-skeleton {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@keyframes fade-slide-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modal-pop {
+  from { opacity: 0; transform: scale(0.97) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}

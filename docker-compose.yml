@@ -1,0 +1,38 @@
+# Local/staging stack. NOT a hardened production deployment (see docs/DEVELOPMENT_ROADMAP.md).
+# Usage: copy .env.example to .env, set real values, then `docker compose up --build`.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-yasosai_hospital}
+      POSTGRES_USER: ${POSTGRES_USER:-yasosai}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: { context: ., dockerfile: deployment/Dockerfile.backend }
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      DJANGO_DEBUG: "False"
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1}
+      DJANGO_SECURE_SSL_REDIRECT: "False"   # set True when TLS terminates in front of this stack
+    depends_on:
+      db: { condition: service_healthy }
+    volumes:
+      - media:/app/media
+
+  frontend:
+    build: { context: ., dockerfile: deployment/Dockerfile.frontend }
+    ports:
+      - "8080:80"
+    depends_on: [backend]
+
+volumes:
+  pgdata:
+  media:
