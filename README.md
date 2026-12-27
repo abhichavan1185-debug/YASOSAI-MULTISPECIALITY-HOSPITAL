@@ -113,7 +113,7 @@ npm run dev
 1. **Database (Supabase PostgreSQL):**
    - Create a Supabase project and copy the **Session Pooler (IPv4)** PostgreSQL URI with `?sslmode=require`.
 2. **Backend (Render Web Service via `render.yaml`):**
-   - Connect `https://github.com/abhichavan1185-debug/yasosai-multispeciality-hospital` in Render.
+   - Connect `https://github.com/abhichavan1185-debug/YASOSAI-MULTISPECIALITY-HOSPITAL` in Render.
    - Root Directory: `backend`
    - Build Command: `pip install -r requirements.txt && DJANGO_DEBUG=True python manage.py collectstatic --noinput`
    - Start Command: `python manage.py migrate --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 120`
@@ -148,4 +148,4 @@ npm run dev
 
 ## Links
 
-- **GitHub Repository:** https://github.com/abhichavan1185-debug/yasosai-multispeciality-hospital
+- **GitHub Repository:** https://github.com/abhichavan1185-debug/YASOSAI-MULTISPECIALITY-HOSPITAL
