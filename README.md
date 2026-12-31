@@ -108,7 +108,15 @@ npm run dev
 
 ---
 
-## Production Deployment (Cloudflare Pages + Render + Supabase)
+## Production Deployment (Free All-in-One Single URL or Split)
+
+### Option A — All-in-One on Render (Frontend + Backend + PostgreSQL on ONE URL)
+Your repo includes a multi-stage root `Dockerfile` and `render.yaml` Blueprint that deploy **PostgreSQL + Django API + React SPA on ONE platform and ONE HTTPS URL** (`https://<service>.onrender.com`):
+1. Open **https://dashboard.render.com** → **New + → Blueprint** and connect `https://github.com/abhichavan1185-debug/YASOSAI-MULTISPECIALITY-HOSPITAL` (`main` branch).
+2. Render automatically provisions the **Free PostgreSQL** database (`yasosai-hospital-db`) and the **Free Docker Web Service** (`yasosai-hospital`), injects `DATABASE_URL`, runs `migrate`, initializes the 60 beds (`setup_wards_60_beds`), and serves React + Django together.
+3. Optional: set `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_EMAIL`, and `DJANGO_SUPERUSER_PASSWORD` in Render's Environment tab (when prompted during Blueprint setup) to auto-create your initial Admin account on first boot.
+
+### Option B — Split Hosting (Cloudflare Pages + Render + Supabase)
 
 1. **Database (Supabase PostgreSQL):**
    - Create a Supabase project and copy the **Session Pooler (IPv4)** PostgreSQL URI with `?sslmode=require`.

@@ -1,7 +1,7 @@
 from django.conf import settings
 from django.contrib import admin
-from django.http import JsonResponse
-from django.urls import include, path
+from django.http import FileResponse, Http404, JsonResponse
+from django.urls import include, path, re_path
 from django.views import View
 
 from core.files import SecureFileAPIView
@@ -11,6 +11,16 @@ from core.views import ResourceSchemaAPIView
 class HealthView(View):
     def get(self, request):
         return JsonResponse({"status": "ok", "service": settings.HOSPITAL_NAME})
+
+
+class SpaIndexView(View):
+    """Serves the compiled React SPA index.html for all-in-one single-origin deployment."""
+
+    def get(self, request, *_args, **_kwargs):
+        index_file = settings.FRONTEND_DIST_DIR / "index.html"
+        if not index_file.is_file():
+            raise Http404("Frontend build not found.")
+        return FileResponse(open(index_file, "rb"), content_type="text/html; charset=utf-8")
 
 
 urlpatterns = [
@@ -43,3 +53,8 @@ urlpatterns = [
     path("api/ai_assistant/", include("ai_assistant.urls", namespace="ai_assistant_resource")),
     path("api/notifications/", include("notifications.urls")),
 ]
+
+if (settings.FRONTEND_DIST_DIR / "index.html").is_file():
+    urlpatterns += [
+        re_path(r"^(?!api/|admin/|static/|media/).*$", SpaIndexView.as_view(), name="spa-index"),
+    ]
